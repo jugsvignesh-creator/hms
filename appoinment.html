@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DC Register</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Georgia, serif;
+      background-color: #d6eff4;
+      color: #091a21;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 12px;
+    }
+
+    .register-window {
+      max-width: 1180px;
+      margin: 0 auto;
+      background-color: #dcf2f6;
+      border: 2px solid #2b8a9e;
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Top Navigation Bar */
+            .topbar {
+      background-color: #5ea3b0;
+      border: 1px solid #3c7580;
+      border-radius: 5px;
+      padding: 0 15px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background-color: transparent;
+      color: black;
+      padding: 12px 15px;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .dropdown:hover .dropbtn {
+      background-color: #4d8f9c;
+      border-radius: 4px;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #8eecff;
+      min-width: 190px;
+      border: 1px solid #3c7580;
+      border-radius: 4px;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      color: #102a30;
+      padding: 11px 16px;
+      text-decoration: none;
+      display: block;
+      font-size: 14px;
+      border-bottom: 1px solid #6ecce0;
+    }
+
+    .dropdown-content a:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #5ea3b0;
+      color: #ffffff;
+    }
+
+    /* Hover panna dropdown open aagum */
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+    /* Sub Toolbar */
+    .sub-toolbar {
+      background: linear-gradient(to bottom, #6ab9c9, #29879b);
+      border: 1.5px solid #167387;
+      border-radius: 6px;
+      padding: 6px 32px;
+      display: flex;
+      align-items: center;
+    }
+
+    .toolbar-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: "Times New Roman", Georgia, serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #08181f;
+      cursor: pointer;
+    }
+
+    .toolbar-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* Main Content Container */
+    .content-card {
+      background-color: #e6f6f9;
+      border: 1.5px solid #67aab8;
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Form & Action Buttons Area */
+    .top-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .field-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-group label {
+      white-space: nowrap;
+      font-size: 13.5px;
+    }
+
+    .unit-label {
+      font-size: 12.5px;
+      color: #163b45;
+    }
+
+    .form-control {
+      background-color: #ffffff;
+      border: 1px solid #358694;
+      border-radius: 3px;
+      height: 26px;
+      padding: 2px 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #091a21;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: #135361;
+      background-color: #f4fbfc;
+    }
+
+    .input-doctor {
+      width: 340px;
+    }
+
+    .input-uhid {
+      width: 120px;
+    }
+
+    .input-name {
+      width: 310px;
+    }
+
+    .input-phone {
+      width: 165px;
+    }
+
+    .input-date {
+      width: 130px;
+    }
+
+    .input-slot {
+      width: 145px;
+    }
+
+    .input-appby {
+      width: 120px;
+    }
+
+    .input-type {
+      width: 110px;
+    }
+
+    .input-vital {
+      width: 75px;
+    }
+
+    .input-bp {
+      width: 85px;
+    }
+
+    /* Right Action Buttons Grid */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 24px;
+    }
+
+    .action-btn {
+      height: 36px;
+      background: linear-gradient(to bottom, #76c3d1, #3f98a8);
+      border: 1.5px solid #1b5a66;
+      border-radius: 6px;
+      color: #08181f;
+      font-family: "Times New Roman", Georgia, serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 0 6px;
+    }
+
+    .action-btn:hover {
+      background: linear-gradient(to bottom, #89d0dd, #4ba5b5);
+    }
+
+    .btn-badge {
+      background-color: #e9f8fb;
+      border: 1px solid #2b8a9e;
+      border-radius: 3px;
+      padding: 1px 4px;
+      font-size: 11px;
+    }
+
+    /* Bottom Split Tables */
+    .tables-split {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .table-box {
+      border: 1.5px solid #1b5a66;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .table-header {
+      background: linear-gradient(to bottom, #9cd5e0, #6cb2c0);
+      border-bottom: 1.5px solid #1b5a66;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      color: #08181f;
+    }
+
+    .doctor-header {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      gap: 6px;
+    }
+
+    .patient-header {
+      display: grid;
+      grid-template-columns: 45px 85px 1.4fr 110px 100px 60px 60px 60px 55px;
+      gap: 6px;
+    }
+
+    .table-body {
+      background-color: #006a75;
+      min-height: 310px;
+      flex: 1;
+    }
+
+    /* Status Footer Bar */
+    .status-bar {
+      background-color: #cde9ef;
+      border: 1.5px solid #67aab8;
+      border-radius: 6px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .status-center {
+      display: flex;
+      gap: 28px;
+    }
+
+    .status-keys {
+      display: flex;
+      gap: 6px;
+    }
+
+    .key-box {
+      background-color: #e6f6f9;
+      border: 1px solid #488c99;
+      border-radius: 3px;
+      padding: 1px 8px;
+      color: #48737d;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-window">
+    <!-- Top Navigation -->
+    <div class="topbar">
+    
+    <!-- MASTER DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">MASTER ▾</span>
+      <div class="dropdown-content">
+        
+        <a href="index.html">Financial Year</a>
+      </div>
+    </div>
+
+    <!-- DAY CARE DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">DAY CARE ▾</span>
+      <div class="dropdown-content">
+        <a href="daycare.html">Registration</a>
+        <a href="appoinment.html">Appointment</a>
+        
+        <a href="billing.html">Billing</a>
+      </div>
+    </div>
+
+    <!-- INHOUSE DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">INHOUSE ▾</span>
+      <div class="dropdown-content">
+        <a href="ward_occupancy.html">Ward Occupancy</a>
+      </div>
+    </div>
+
+    <!-- USER REPORT DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">USER REPORT ▾</span>
+      <div class="dropdown-content">
+        <a href="collection.html">Collection</a>
+        <a href="copybill.html">Copy Bill</a>
+        <a href="appoinment.html">Appointment List</a>
+      </div>
+    </div>
+
+  </div>
+
+
+    <!-- Sub Toolbar -->
+    <div class="sub-toolbar">
+      <button type="button" class="toolbar-btn">
+        <span class="toolbar-icon">👤</span>
+        <span>DC Register</span>
+      </button>
+    </div>
+
+    <!-- Main Form & Tables -->
+    <main class="content-card">
+      <section class="top-form-grid">
+        <!-- Left Form Inputs -->
+        <div class="form-fields">
+          <div class="form-row">
+            <div class="field-group">
+              <label for="doctorName">Doctor Name :</label>
+              <select id="doctorName" class="form-control input-doctor">
+                <option value="">Select Doctor</option>
+                <option value="">Dr.Vikiram Sritharan</option>
+                <option value="">Dr.K S Devanathan</option>
+                <option value="">Dr.Suresh D</option>
+                <option value="">Dr Anuj Srineevasan</option>
+                <option value="">Dr.Ragavan</option>
+                <option value="">Dr.Meera Ragavan</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="uhidNo">U.H.I.D. No. :</label>
+              <input type="text" id="uhidNo" class="form-control input-uhid" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="patientName">Name :</label>
+              <input type="text" id="patientName" class="form-control input-name" />
+            </div>
+            <div class="field-group">
+              <label for="phoneNo">Phone :</label>
+              <input type="text" id="phoneNo" class="form-control input-phone" />
+            </div>
+            <div class="field-group">
+              <label for="dateTime">Date / Time :</label>
+              <input type="date" id="dateTime" class="form-control input-date" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="timeSlot">Time Slot :</label>
+              <select id="timeSlot" class="form-control input-slot">
+                <option value="">Select Time</option>
+                <option value="">8:30</option>
+                <option value="">8:40</option>
+                <option value="">8:50</option>
+                <option value="">9:00</option>
+                <option value="">9:10</option>
+                <option value="">9:20</option>
+                <option value="">9:30</option>
+                <option value="">10:00</option>
+                <option value="">10:30</option>
+                <option value="">11:00</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="appBy">App. By. :</label>
+              <select id="appBy" class="form-control input-appby">
+                <option value=""></option>
+                <option value="">Direct</option>
+                <option value="">Phone</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="visitType">Type :</label>
+              <select id="visitType" class="form-control input-type">
+                <option value=""></option>
+                <option value="">New</option>
+                <option value="">Review</option>
+                <option value="">Lab/Report</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="heightVal">Height :</label>
+              <input type="text" id="heightVal" class="form-control input-vital" />
+              <span class="unit-label">cm</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="weightVal">Weight :</label>
+              <input type="text" id="weightVal" class="form-control input-vital" />
+              <span class="unit-label">Kgms</span>
+            </div>
+            <div class="field-group">
+              <label for="bpVal">BP :</label>
+              <input type="text" id="bpVal" class="form-control input-bp" />
+              <span class="unit-label">mmHg</span>
+            </div>
+            <div class="field-group">
+              <label for="pulseVal">Pulse :</label>
+              <input type="text" id="pulseVal" class="form-control input-vital" />
+              <span class="unit-label">/min</span>
+            </div>
+            <div class="field-group">
+              <label for="spo2Val">SpO2</label>
+              <input type="text" id="spo2Val" class="form-control input-vital" />
+              <span class="unit-label">%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Action Buttons -->
+        <div class="action-grid">
+          <button type="button" class="action-btn">
+            <span>💾</span>
+            <span>Save [F5]</span>
+          </button>
+          <button type="button" class="action-btn">
+            <span>🔄</span>
+            <span>Update</span>
+          </button>
+          <button type="button" class="action-btn">
+            <span>🖨️</span>
+            <span>Print List</span>
+          </button>
+          <button type="button" class="action-btn">
+            <span class="btn-badge">Esc</span>
+            <span>Close</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Empty Split Data Grids -->
+      <section class="tables-split">
+        <!-- Left Doctor Queue Table -->
+        <div class="table-box">
+          <div class="table-header doctor-header">
+            <span>Qty.</span>
+            <span>Doctor Name</span>
+          </div>
+          <div class="table-body"></div>
+        </div>
+
+        <!-- Right Patient Registration Table -->
+        <div class="table-box">
+          <div class="table-header patient-header">
+            <span>S.No.</span>
+            <span>U.H.I.D. No.</span>
+            <span>Name</span>
+            <span>Age / Gender</span>
+            <span>Phone</span>
+            <span>Height</span>
+            <span>Weight</span>
+            <span>BP</span>
+            <span>Pulse</span>
+          </div>
+          <div class="table-body"></div>
+        </div>
+      </section>
+    </main>
+
+   
+ 
+    </footer>
+  </div>
+</body>
+</html>

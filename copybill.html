@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copy Bill</title>
+ <style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Times New Roman", Georgia, serif;
+  background-color: #d9f1f5;
+  color: #0b1c24;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px;
+}
+
+.billing-window {
+  max-width: 1120px;
+  margin: 0 auto;
+  background-color: #dff4f7;
+  border: 2px solid #2b8a9e;
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Top Navigation Bar */
+   .topbar {
+      background-color: #5ea3b0;
+      border: 1px solid #3c7580;
+      border-radius: 5px;
+      padding: 0 15px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background-color: transparent;
+      color: black;
+      padding: 12px 15px;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .dropdown:hover .dropbtn {
+      background-color: #4d8f9c;
+      border-radius: 4px;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #8eecff;
+      min-width: 190px;
+      border: 1px solid #3c7580;
+      border-radius: 4px;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      color: #102a30;
+      padding: 11px 16px;
+      text-decoration: none;
+      display: block;
+      font-size: 14px;
+      border-bottom: 1px solid #6ecce0;
+    }
+
+    .dropdown-content a:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #5ea3b0;
+      color: #ffffff;
+    }
+
+    /* Hover panna dropdown open aagum */
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+
+/* Sub Toolbar */
+.sub-toolbar {
+  background: linear-gradient(to bottom, #6ec0cf, #25798a);
+  border: 1.5px solid #1d6473;
+  border-radius: 6px;
+  padding: 6px 20px;
+  display: flex;
+  align-items: center;
+  gap: 120px;
+}
+
+.toolbar-btn {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: "Times New Roman", Georgia, serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #07181f;
+  cursor: pointer;
+}
+
+.icon-user {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.icon-print {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Main Grid */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 235px;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Patient / Bill Details Card */
+.details-card {
+  background-color: #dcf3f6;
+  border: 1.5px solid #1d6473;
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.top-row {
+  justify-content: space-between;
+}
+
+.two-col {
+  justify-content: space-between;
+}
+
+.left-col {
+  width: 46%;
+}
+
+.right-col {
+  width: 46%;
+  justify-content: flex-end;
+}
+
+.field-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-group label {
+  white-space: nowrap;
+}
+
+.input-box {
+  background-color: #f4f6f6;
+  border: 1px solid #48737d;
+  border-radius: 3px;
+  height: 26px;
+  padding: 2px 6px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #0b1c24;
+  outline: none;
+}
+
+.input-box:focus {
+  border-color: #145b69;
+  background-color: #ffffff;
+}
+
+.input-bill {
+  width: 240px;
+}
+
+.input-date-sm {
+  width: 115px;
+}
+
+.left-col .input-box {
+  width: 220px;
+}
+
+.right-col .input-box {
+  width: 185px;
+}
+
+.doctor-row {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.doctor-field {
+  flex: 1;
+}
+
+.input-doctor {
+  width: 100%;
+  max-width: 470px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #25798a;
+  cursor: pointer;
+}
+
+/* Table Section */
+.table-card {
+  border: 1.5px solid #1d6473;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 280px;
+}
+
+.table-header {
+  background: linear-gradient(to bottom, #94d2de, #5ba9b8);
+  border-bottom: 1.5px solid #1d6473;
+  padding: 6px 14px;
+  display: grid;
+  grid-template-columns: 70px 1fr 110px 130px;
+  align-items: center;
+  font-weight: 700;
+}
+
+.table-body {
+  background-color: #006b76;
+  flex: 1;
+  min-height: 245px;
+}
+
+/* Footer Summary */
+.footer-summary {
+  background-color: #dcf3f6;
+  border: 1.5px solid #1d6473;
+  border-radius: 6px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.input-summary {
+  width: 225px;
+  background-color: #93d0dc;
+}
+
+/* Right Sidebar */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.outstanding-card {
+  background-color: #dcf3f6;
+  border: 1.5px solid #1d6473;
+  border-radius: 6px;
+  padding: 8px 10px;
+  height: 175px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  margin-bottom: 6px;
+}
+
+.discount-card {
+  background-color: #dcf3f6;
+  border: 1.5px solid #1d6473;
+  border-radius: 6px;
+  padding: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.side-field {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.side-input-sm {
+  width: 115px;
+  background-color: #93d0dc;
+}
+
+.side-input-md {
+  width: 145px;
+  background-color: #b7dfe7;
+}
+
+.remarks-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.remarks-box {
+  width: 100%;
+  height: 92px;
+  background-color: #93d0dc;
+  border: 1px solid #48737d;
+  border-radius: 3px;
+  padding: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #0b1c24;
+  resize: vertical;
+  outline: none;
+}
+
+.action-buttons {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.action-btn {
+  width: 148px;
+  height: 36px;
+  background: linear-gradient(to bottom, #a9e0ea, #4aa2b3);
+  border: 1.5px solid #1c6371;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: "Times New Roman", Georgia, serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #07181f;
+  cursor: pointer;
+}
+
+.action-btn:hover {
+  background: linear-gradient(to bottom, #bceaf2, #5ab3c4);
+}
+
+.btn-icon {
+  background-color: #e9f8fb;
+  border: 1px solid #2b8a9e;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-size: 11px;
+  line-height: 1.1;
+}
+ </style>
+</head>
+<body>
+  <div class="billing-window">
+    <!-- Top Navigation Bar -->
+ <div class="topbar">
+    
+    <!-- MASTER DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">MASTER ▾</span>
+      <div class="dropdown-content">
+        
+        <a href="index.html">Financial Year</a>
+      </div>
+    </div>
+
+    <!-- DAY CARE DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">DAY CARE ▾</span>
+      <div class="dropdown-content">
+        <a href="daycare.html">Registration</a>
+        <a href="appoinment.html">Appointment</a>
+        
+        <a href="billing.html">Billing</a>
+      </div>
+    </div>
+
+    <!-- INHOUSE DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">INHOUSE ▾</span>
+      <div class="dropdown-content">
+        <a href="ward_occupancy.html">Ward Occupancy</a>
+      </div>
+    </div>
+
+    <!-- USER REPORT DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">USER REPORT ▾</span>
+      <div class="dropdown-content">
+        <a href="collection.html">Collection</a>
+        <a href="copybill.html">Copy Bill</a>
+        <a href="appoinment.html">Appointment List</a>
+      </div>
+    </div>
+
+  </div>
+
+    <!-- Sub Toolbar -->
+    <div class="sub-toolbar">
+      <button type="button" class="toolbar-btn">
+        <span class="icon-user">👤</span>
+        <span>Dc Register</span>
+      </button>
+      <button type="button" class="toolbar-btn">
+        <span class="icon-print">🖨️</span>
+        <span>Dc Billing</span>
+      </button>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main class="main-grid">
+      <!-- Left Column -->
+      <div class="left-panel">
+        <!-- Patient / Bill Details Form -->
+        <section class="details-card">
+          <div class="form-row top-row">
+            <div class="field-group">
+              <label for="copyBillNo">COPY Bill No :</label>
+              <input type="text" id="copyBillNo" class="input-box input-bill" />
+            </div>
+            <div class="field-group">
+              <label for="billDate">Date :</label>
+              <input type="text" id="billDate" class="input-box input-date-sm" />
+              <input type="text" id="billTime" class="input-box input-date-sm" />
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="field-group left-col">
+              <label for="pincode">Pincode :</label>
+              <input type="text" id="pincode" class="input-box" />
+            </div>
+            <div class="field-group right-col">
+              <label for="ageGender">Age/Gender :</label>
+              <input type="text" id="ageGender" class="input-box" />
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="field-group left-col">
+              <label for="place">Place :</label>
+              <input type="text" id="place" class="input-box" />
+            </div>
+            <div class="field-group right-col">
+              <label for="mobileNo">Mobile No :</label>
+              <input type="text" id="mobileNo" class="input-box" />
+            </div>
+          </div>
+
+          <div class="form-row doctor-row">
+            <div class="field-group">
+              <label for="doctorName">Doctor Name :</label>
+              <select id="doctorName" class="form-control input-doctor">
+                <option value="">Select Doctor</option>
+                <option value="">Dr.Vikiram Sritharan</option>
+                <option value="">Dr.K S Devanathan</option>
+                <option value="">Dr.Suresh D</option>
+                <option value="">Dr Anuj Srineevasan</option>
+                <option value="">Dr.Ragavan</option>
+                <option value="">Dr.Meera Ragavan</option>
+              </select>
+            </div>
+            <label class="checkbox-label">
+              <input type="checkbox" id="withRelation" />
+              <span>With Relation</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Items Table -->
+        <section class="table-card">
+          <div class="table-header">
+            <span class="col-sno">S.No</span>
+            <span class="col-test">Test Name</span>
+            <span class="col-qty">Qty</span>
+            <span class="col-amount">Amount</span>
+          </div>
+          <div class="table-body">
+            <!-- Rows go here -->
+          </div>
+        </section>
+
+        <!-- Footer Summary Row -->
+        <section class="footer-summary">
+          <div class="field-group">
+            <label for="referBy">Reffer By :</label>
+            <input type="text" id="referBy" class="input-box input-summary" />
+          </div>
+          <div class="field-group">
+            <label for="totalAmount">Amount :</label>
+            <input type="text" id="totalAmount" class="input-box input-summary" />
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Sidebar Column -->
+      <aside class="right-panel">
+        <!-- Outstanding Box -->
+        <section class="outstanding-card">
+          <div class="card-title">Out Standing</div>
+          <div class="outstanding-body"></div>
+        </section>
+
+        <!-- Discount & Actions Box -->
+        <section class="discount-card">
+          <div class="card-title">Give Discount</div>
+
+          <div class="side-field">
+            <label for="drDis">Dr.Dis :</label>
+            <input type="text" id="drDis" class="input-box side-input-sm" />
+          </div>
+
+          <div class="side-field">
+            <label for="hosDis">Hos.Dis :</label>
+            <input type="text" id="hosDis" class="input-box side-input-sm" />
+          </div>
+
+          <div class="side-field">
+            <label for="billed">Billed :</label>
+            <input type="text" id="billed" class="input-box side-input-md" />
+          </div>
+
+          <div class="remarks-group">
+            <label for="disRemarks">Dis.Remarks</label>
+            <textarea id="disRemarks" class="remarks-box"></textarea>
+          </div>
+
+          <div class="action-buttons">
+            <button type="button" class="action-btn print-btn">
+              <span class="btn-icon">🖨️</span>
+              <span>Bill Print [F5]</span>
+            </button>
+            <button type="button" class="action-btn close-btn">
+              <span class="btn-icon">Esc</span>
+              <span>Close [Esc]</span>
+            </button>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

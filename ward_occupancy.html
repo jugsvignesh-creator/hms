@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inhouse Ward &amp; Bed Status</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #a9e2eb;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 15px;
+      color: #0e2429;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      background-color: #dcf3f7;
+      border: 2px solid #5ea3b0;
+      border-radius: 6px;
+      padding: 10px 12px 14px;
+    }
+
+    /* Top Bar */
+         .topbar {
+      background-color: #5ea3b0;
+      border: 1px solid #3c7580;
+      border-radius: 5px;
+      padding: 0 15px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background-color: transparent;
+      color: black;
+      padding: 12px 15px;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .dropdown:hover .dropbtn {
+      background-color: #4d8f9c;
+      border-radius: 4px;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #8eecff;
+      min-width: 190px;
+      border: 1px solid #3c7580;
+      border-radius: 4px;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      color: #102a30;
+      padding: 11px 16px;
+      text-decoration: none;
+      display: block;
+      font-size: 14px;
+      border-bottom: 1px solid #6ecce0;
+    }
+
+    .dropdown-content a:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #5ea3b0;
+      color: #ffffff;
+    }
+
+    /* Hover panna dropdown open aagum */
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+
+    /* Sub Bar */
+    .subbar {
+      background-color: #5ea3b0;
+      border: 1px solid #3c7580;
+      border-radius: 4px;
+      padding: 8px 18px;
+      margin-bottom: 12px;
+      font-weight: bold;
+      font-size: 12px;
+      display: flex;
+      gap: 32px;
+    }
+
+    .sub-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .sub-item .icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    /* Main Split Grid */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Action Buttons Row */
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-btn {
+      padding: 14px 10px;
+      background-color: #5ea3b0;
+      border: 1px solid #3c7580;
+      border-radius: 4px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      font-size: 12px;
+      color: #0e2429;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .action-btn:hover {
+      background-color: #4d8f9c;
+    }
+
+    .action-btn .btn-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* Table Boxes */
+    .table-box {
+      background-color: #5ea3b0;
+      border: 2px solid #8bc5d1;
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+
+    .floor-box {
+      min-height: 145px;
+    }
+
+    .ward-box {
+      min-height: 280px;
+      flex: 1;
+    }
+
+    .patient-box {
+      min-height: 495px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.data-table th {
+      background-color: #bce8f0;
+      color: #0e2429;
+      font-weight: bold;
+      text-align: left;
+      padding: 7px 10px;
+      border-bottom: 1px solid #4d8894;
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #4d8894;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 850px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      .patient-box {
+        min-height: 300px;
+      }
+    } a{
+      text-decoration: none;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-shell">
+    <!-- Top Bar -->
+   <div class="topbar">
+    
+    <!-- MASTER DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">MASTER ▾</span>
+      <div class="dropdown-content">
+        
+        <a href="index.html">Financial Year</a>
+      </div>
+    </div>
+
+    <!-- DAY CARE DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">DAY CARE ▾</span>
+      <div class="dropdown-content">
+        <a href="daycare.html">Registration</a>
+        <a href="appoinment.html">Appointment</a>
+        
+        <a href="billing.html">Billing</a>
+      </div>
+    </div>
+
+    <!-- INHOUSE DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">INHOUSE ▾</span>
+      <div class="dropdown-content">
+        <a href="ward_occupancy.html">Ward Occupancy</a>
+      </div>
+    </div>
+
+    <!-- USER REPORT DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">USER REPORT ▾</span>
+      <div class="dropdown-content">
+        <a href="collection.html">Collection</a>
+        <a href="copybill.html">Copy Bill</a>
+        <a href="appoinment.html">Appointment List</a>
+      </div>
+    </div>
+
+  </div>
+
+    <!-- Sub Bar -->
+    <div class="subbar">
+      <div class="sub-item">
+        <span class="icon">👤</span>
+        <a href="daycare.html"><span> Dc Register</span></a>
+      </div>
+      <div class="sub-item">
+        <span class="icon">🖨️</span>
+       <a href="billing.html"><span> Dc Billing</span></a>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="content-grid">
+      <!-- Left Column -->
+      <div class="left-panel">
+        <!-- Print & Refresh Buttons -->
+        <div class="btn-row">
+          <button type="button" class="action-btn">
+            <span class="btn-icon">🖨️</span>
+            <span>PRINT [F5]</span>
+          </button>
+          <button type="button" class="action-btn">
+            <span class="btn-icon">🔄</span>
+            <span>REFRESH</span>
+          </button>
+        </div>
+
+        <!-- Floor Table -->
+        <div class="table-box floor-box">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 65px;">s.no</th>
+                <th>Floor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>&nbsp;</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Ward / Bed No Table -->
+        <div class="table-box ward-box">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 65px;">S.no</th>
+                <th>Ward</th>
+                <th>Bed No</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>&nbsp;</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right Column: Patient Details Table -->
+      <div class="table-box patient-box">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>S.no</th>
+              <th>Bed No</th>
+              <th>IP No</th>
+              <th>Patient Name</th>
+              <th>Dr Name</th>
+              <th>App date</th>
+              <th>Age/Gender</th>
+              <th>Phone</th>
+              <th>Gmail</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>&nbsp;</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>&nbsp;</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

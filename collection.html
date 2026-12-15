@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Report [Collection]</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Georgia, serif;
+      background-color: #d6eff4;
+      color: #091a21;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 12px;
+    }
+
+    .report-window {
+      max-width: 1120px;
+      margin: 0 auto;
+      background-color: #dcf2f6;
+      border: 2px solid #2b8a9e;
+      border-radius: 6px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Top Navigation Bar */
+      .topbar {
+      background-color: #5ea3b0;
+      border: 1px solid #3c7580;
+      border-radius: 5px;
+      padding: 0 15px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background-color: transparent;
+      color: black;
+      padding: 12px 15px;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .dropdown:hover .dropbtn {
+      background-color: #4d8f9c;
+      border-radius: 4px;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #8eecff;
+      min-width: 190px;
+      border: 1px solid #3c7580;
+      border-radius: 4px;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      color: #102a30;
+      padding: 11px 16px;
+      text-decoration: none;
+      display: block;
+      font-size: 14px;
+      border-bottom: 1px solid #6ecce0;
+    }
+
+    .dropdown-content a:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #5ea3b0;
+      color: #ffffff;
+    }
+
+    /* Hover panna dropdown open aagum */
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Sub Toolbar */
+    .sub-toolbar {
+      background: linear-gradient(to bottom, #6ab9c9, #29879b);
+      border: 1.5px solid #167387;
+      border-radius: 6px;
+      padding: 6px 46px;
+      display: flex;
+      align-items: center;
+      gap: 110px;
+    }
+
+    .toolbar-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-family: "Times New Roman", Georgia, serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #08181f;
+      cursor: pointer;
+    }
+
+    .toolbar-icon {
+      font-size: 21px;
+      line-height: 1;
+    }
+
+    /* Main Content Container */
+    .content-card {
+      background-color: #ffffff;
+      border: 1.5px solid #8bc3cf;
+      border-radius: 10px;
+      padding: 16px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Filter & Action Row */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 0 18px;
+    }
+
+    .date-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .date-controls label {
+      font-size: 14px;
+    }
+
+    .date-dash {
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: #091a21;
+    }
+
+    .teal-input {
+      background-color: #48a3b2;
+      border: 1px solid #358694;
+      border-radius: 4px;
+      height: 28px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .teal-input:focus {
+      background-color: #3a92a1;
+      border-color: #165661;
+    }
+
+    .date-input {
+      width: 175px;
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .action-btn {
+      height: 44px;
+      min-width: 105px;
+      padding: 0 14px;
+      background: linear-gradient(to bottom, #63b5c4, #3d95a5);
+      border: 1.5px solid #1b5a66;
+      border-radius: 8px;
+      color: #ffffff;
+      font-family: "Times New Roman", Georgia, serif;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .action-btn:hover {
+      background: linear-gradient(to bottom, #72c2d1, #47a1b1);
+    }
+
+    .print-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* Data Table Section */
+    .table-wrapper {
+      border: 1.5px solid #1b5a66;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .table-header {
+      background: linear-gradient(to bottom, #9cd5e0, #6cb2c0);
+      border-bottom: 1.5px solid #1b5a66;
+      padding: 7px 14px;
+      display: grid;
+      grid-template-columns: 45px 65px 65px 1.4fr 90px 1.2fr 75px 55px 70px 75px 65px 70px;
+      align-items: center;
+      font-size: 12.5px;
+      color: #08181f;
+    }
+
+    .table-body {
+      background-color: #006a75;
+      min-height: 290px;
+    }
+
+    /* Footer Summary Section */
+    .summary-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-top: 4px;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .summary-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-field label {
+      white-space: nowrap;
+      font-size: 13.5px;
+    }
+
+    .input-gross {
+      width: 195px;
+    }
+
+    .input-dis {
+      width: 130px;
+    }
+
+    .input-ref {
+      width: 110px;
+    }
+
+    .input-net {
+      width: 185px;
+    }
+
+    .bottom-row {
+      justify-content: flex-start;
+      gap: 44px;
+      padding-left: 44px;
+    }
+
+    .bottom-row .out-field {
+      margin-left: auto;
+    }
+
+    .input-cash {
+      width: 195px;
+    }
+
+    .input-card {
+      width: 165px;
+    }
+
+    .input-outstanding {
+      width: 155px;
+    }
+  </style>
+</head>
+<body>
+  <div class="report-window">
+    <!-- Top Navigation -->
+ <div class="topbar">
+    
+    <!-- MASTER DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">MASTER ▾</span>
+      <div class="dropdown-content">
+        
+        <a href="index.html">Financial Year</a>
+      </div>
+    </div>
+
+    <!-- DAY CARE DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">DAY CARE ▾</span>
+      <div class="dropdown-content">
+        <a href="daycare.html">Registration</a>
+        <a href="appoinment.html">Appointment</a>
+        
+        <a href="billing.html">Billing</a>
+      </div>
+    </div>
+
+    <!-- INHOUSE DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">INHOUSE ▾</span>
+      <div class="dropdown-content">
+        <a href="ward_occupancy.html">Ward Occupancy</a>
+      </div>
+    </div>
+
+    <!-- USER REPORT DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">USER REPORT ▾</span>
+      <div class="dropdown-content">
+        <a href="collection.html">Collection</a>
+        <a href="copybill.html">Copy Bill</a>
+        <a href="appoinment.html">Appointment List</a>
+      </div>
+    </div>
+
+  </div>
+
+    
+
+    <!-- Sub Toolbar -->
+    <div class="sub-toolbar">
+      <button type="button" class="toolbar-btn">
+        <span class="toolbar-icon">👤</span>
+        <span>Dc Register</span>
+      </button>
+      <button type="button" class="toolbar-btn">
+        <span class="toolbar-icon">🖨️</span>
+        <span>Billing</span>
+      </button>
+    </div>
+
+    <!-- Main Content Card -->
+    <main class="content-card">
+      <!-- Date Filter & Buttons -->
+      <section class="filter-bar">
+        <div class="date-controls">
+          <label for="fromDate">Date :</label>
+          <input type="text" id="fromDate" class="teal-input date-input" />
+          <span class="date-dash">-----</span>
+          <input type="text" id="toDate" class="teal-input date-input" />
+        </div>
+
+        <div class="action-group">
+          <button type="button" class="action-btn">Go [F5]</button>
+          <button type="button" class="action-btn">
+            <span class="print-icon">🖨️</span>
+            <span>Print</span>
+          </button>
+          <button type="button" class="action-btn">Close [Esc]</button>
+        </div>
+      </section>
+
+      <!-- Collection Report Table -->
+      <section class="table-wrapper">
+        <div class="table-header">
+          <span>S.No</span>
+          <span>Bill No</span>
+          <span>UHID</span>
+          <span>Patient Name</span>
+          <span>Age/Gender</span>
+          <span>Dr.Name</span>
+          <span>Bill Amt</span>
+          <span>Dis</span>
+          <span>Refund</span>
+          <span>Net Amt</span>
+          <span>Date</span>
+          <span>Pay By</span>
+        </div>
+        <div class="table-body">
+          <!-- Report rows populate here -->
+        </div>
+      </section>
+
+      <!-- Totals & Payment Breakdown -->
+      <section class="summary-section">
+        <div class="summary-row">
+          <div class="summary-field">
+            <label for="grossAmount">Gross Amount :</label>
+            <input type="text" id="grossAmount" class="teal-input input-gross" />
+          </div>
+
+          <div class="summary-field">
+            <label for="discount">Dis :</label>
+            <input type="text" id="discount" class="teal-input input-dis" />
+          </div>
+
+          <div class="summary-field">
+            <label for="refund">Ref :</label>
+            <input type="text" id="refund" class="teal-input input-ref" />
+          </div>
+
+          <div class="summary-field">
+            <label for="netTotal">Net Total :</label>
+            <input type="text" id="netTotal" class="teal-input input-net" />
+          </div>
+        </div>
+
+        <div class="summary-row bottom-row">
+          <div class="summary-field">
+            <label for="cashAmount">Cash :</label>
+            <input type="text" id="cashAmount" class="teal-input input-cash" />
+          </div>
+
+          <div class="summary-field">
+            <label for="cardAmount">Card :</label>
+            <input type="text" id="cardAmount" class="teal-input input-card" />
+          </div>
+
+          <div class="summary-field out-field">
+            <label for="outStanding">Out_standing :</label>
+            <input type="text" id="outStanding" class="teal-input input-outstanding" />
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

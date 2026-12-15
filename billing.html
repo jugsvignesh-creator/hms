@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Billing html</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #a9e2eb;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 15px;
+      color: #102a30;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      background-color: #dcf3f7;
+      border: 1px solid #3c7580;
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    /* Top Navigation Bar */
+            .topbar {
+      background-color: #5ea3b0;
+      border: 1px solid #3c7580;
+      border-radius: 5px;
+      padding: 0 15px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 16px;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background-color: transparent;
+      color: black;
+      padding: 12px 15px;
+      font-size: 16px;
+      font-weight: bold;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .dropdown:hover .dropbtn {
+      background-color: #4d8f9c;
+      border-radius: 4px;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #8eecff;
+      min-width: 190px;
+      border: 1px solid #3c7580;
+      border-radius: 4px;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      color: #102a30;
+      padding: 11px 16px;
+      text-decoration: none;
+      display: block;
+      font-size: 14px;
+      border-bottom: 1px solid #6ecce0;
+    }
+
+    .dropdown-content a:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #5ea3b0;
+      color: #ffffff;
+    }
+
+    /* Hover panna dropdown open aagum */
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Sub Toolbar */
+    .subbar {
+      background-color: #5ea3b0;
+      border: 1px solid #3c7580;
+      border-radius: 4px;
+      padding: 8px 18px;
+      margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 12px;
+      display: flex;
+      gap: 28px;
+    }
+
+    .sub-item {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .sub-item .icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    /* Main Content Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid #6faab5;
+      border-radius: 4px;
+      padding: 10px 12px;
+      background-color: #d3eef3;
+      margin-bottom: 10px;
+    }
+
+    .panel:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel-title {
+      font-weight: bold;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    /* Form Rows */
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .row:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .lbl-w {
+      min-width: 85px;
+    }
+
+    .lbl-sm {
+      min-width: 78px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      padding: 5px 8px;
+      border: 1px solid #4d8894;
+      border-radius: 2px;
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+      background-color: #bce8f0;
+      color: #102a30;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #26545e;
+    }
+
+    .flex-1 {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .w-md {
+      width: 145px;
+    }
+
+    .w-sm {
+      width: 56px;
+    }
+
+    .w-amt {
+      width: 95px;
+    }
+
+    .chk-box {
+      width: 15px;
+      height: 15px;
+      accent-color: #5ea3b0;
+      cursor: pointer;
+    }
+
+    select.test-select {
+      background-color: #5ea3b0;
+      font-weight: bold;
+      color: #102a30;
+    }
+
+    /* Items Table */
+    .items-table-wrap {
+      border: 1px solid #5c97a3;
+      background-color: #d6dbdc;
+      height: 145px;
+      overflow-y: auto;
+    }
+
+    table.items-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    table.items-table th {
+      background-color: #5ea3b0;
+      color: #102a30;
+      font-weight: bold;
+      text-align: left;
+      padding: 5px 10px;
+      border-bottom: 1px solid #3c7580;
+      position: sticky;
+      top: 0;
+    }
+
+    table.items-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #bcc5c7;
+    }
+
+    /* Right Side Boxes */
+    .outstanding-box {
+      height: 130px;
+      background-color: #dff5f8;
+      border: 1px solid #6faab5;
+      border-radius: 3px;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .discount-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .discount-row input {
+      width: 110px;
+      background-color: #bce8f0;
+    }
+
+    .remarks-area {
+      width: 100%;
+      height: 75px;
+      resize: none;
+      background-color: #93d5e0;
+      border: 1px solid #4d8894;
+      margin-top: 4px;
+    }
+
+    .action-btns {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .action-btn {
+      width: 135px;
+      padding: 7px 10px;
+      background-color: #5ea3b0;
+      border: 1px solid #3c7580;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #102a30;
+    }
+
+    .action-btn:hover {
+      background-color: #4d8f9c;
+    }
+
+    /* Footer Bar */
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 6px 2px;
+      font-weight: bold;
+      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .footer-left,
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .key-indicators {
+      display: flex;
+      gap: 14px;
+      color: #2c4c52;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+     a{
+      text-decoration: none;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+
+  <form class="page-shell">
+    <!-- Topbar -->
+ <div class="topbar">
+    
+    <!-- MASTER DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">MASTER ▾</span>
+      <div class="dropdown-content">
+        
+        <a href="index.html">Financial Year</a>
+      </div>
+    </div>
+
+    <!-- DAY CARE DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">DAY CARE ▾</span>
+      <div class="dropdown-content">
+        <a href="daycare.html">Registration</a>
+        <a href="appoinment.html">Appointment</a>
+        
+        <a href="billing.html">Billing</a>
+      </div>
+    </div>
+
+    <!-- INHOUSE DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">INHOUSE ▾</span>
+      <div class="dropdown-content">
+        <a href="ward_occupancy.html">Ward Occupancy</a>
+      </div>
+    </div>
+
+    <!-- USER REPORT DROPDOWN -->
+    <div class="dropdown">
+      <span class="dropbtn">USER REPORT ▾</span>
+      <div class="dropdown-content">
+        <a href="collection.html">Collection</a>
+        <a href="copybill.html">Copy Bill</a>
+        <a href="appoinment.html">Appointment List</a>
+      </div>
+    </div>
+
+  </div>
+
+    <!-- Subbar -->
+    <div class="subbar">
+      <div class="sub-item">
+        <span class="icon">👤</span>
+      <a href="daycare.html"><span> Dc Register</span></a>
+      </div>
+      <div class="sub-item">
+        <span class="icon">🖨️</span>
+      <a href="billing.html"><span> Dc Billing</span></a>
+      </div>
+    </div>
+
+    <!-- Main Body -->
+    <div class="main-grid">
+      <!-- Left Column -->
+      <div>
+        <!-- Bill Header -->
+        <div class="panel">
+          <div class="panel-title">Bill Header</div>
+
+          <div class="row">
+            <label class="lbl-w" for="uhidNo">UH ID No :</label>
+            <input type="text" id="uhidNo" name="uhidNo" class="flex-1">
+
+            <label class="lbl-sm" for="dateTime">Date /Time :</label>
+            <input type="text" id="dateTime" name="dateTime" class="w-md">
+          </div>
+
+          <div class="row">
+            <label class="lbl-w" for="patientName">Name :</label>
+            <input type="text" id="patientName" name="patientName" class="flex-1">
+
+            <label class="lbl-sm" for="ageGender">Age/Gender :</label>
+            <input type="text" id="ageGender" name="ageGender" class="w-md">
+          </div>
+
+          <div class="row">
+            <label class="lbl-w" for="place">Place :</label>
+            <input type="text" id="place" name="place" class="flex-1">
+
+            <label class="lbl-sm" for="mobileNo">Mobile No :</label>
+            <input type="text" id="mobileNo" name="mobileNo" class="w-md">
+          </div>
+
+          <div class="row">
+            <label class="lbl-w" for="doctorName">Doctor Name :</label>
+           
+               <select id="doctorName" class="form-control input-doctor">
+                <option value="">Select Doctor</option>
+                <option value="">Dr.Vikiram Sritharan</option>
+                <option value="">Dr.K S Devanathan</option>
+                <option value="">Dr.Suresh D</option>
+                <option value="">Dr Anuj Srineevasan</option>
+                <option value="">Dr.Ragavan</option>
+                <option value="">Dr.Meera Ragavan</option>
+              </select>
+            <input type="checkbox" name="drCheck" class="chk-box">
+          
+          </div>
+        </div>
+
+        <!-- Test Selection Row -->
+        <div class="row" style="padding: 4px 2px;">
+          <label for="testName">Test Name :</label>
+          <select id="testName" name="testName" class="test-select flex-1">
+            <option value="">Select Test</option>
+            <option value="CBC">Complete Blood Count (CBC)</option>
+            <option value="LFT">Liver Function Test (LFT)</option>
+            <option value="RFT">Renal Function Test (RFT)</option>
+            <option value="USG">Ultrasound Scan</option>
+          </select>
+
+          <label for="qty">Qty</label>
+          <input type="number" id="qty" name="qty" min="1" value="1" class="w-sm">
+
+          <label for="amount">Amount</label>
+          <input type="text" id="amount" name="amount" class="w-amt">
+        </div>
+
+        <!-- Billed Items Table -->
+        <div class="items-table-wrap">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th style="width: 70px;">S.No</th>
+                <th>Test Name</th>
+                <th style="width: 90px;">Qty</th>
+                <th style="width: 110px;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>&nbsp;</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <!-- Out Standing -->
+        <div class="panel">
+          <div class="panel-title">Out Standing</div>
+          <div class="outstanding-box"></div>
+        </div>
+
+        <!-- Give Discount -->
+        <div class="panel">
+          <div class="panel-title">Give Discount</div>
+
+          <div class="discount-row">
+            <label for="drDis">Dr.Dis :</label>
+            <input type="text" id="drDis" name="drDis">
+          </div>
+
+          <div class="discount-row">
+            <label for="hosDis">Hos.Dis :</label>
+            <input type="text" id="hosDis" name="hosDis">
+          </div>
+
+          <div class="discount-row">
+            <label for="billedAmt">Billed :</label>
+            <input type="text" id="billedAmt" name="billedAmt">
+          </div>
+
+          <div>
+            <label for="disRemarks">Dis.Remarks</label>
+            <textarea id="disRemarks" name="disRemarks" class="remarks-area"></textarea>
+          </div>
+
+          <div class="action-btns">
+            <button type="submit" class="action-btn">
+              <span>🖨️</span>
+              <span>Bill Print [F5]</span>
+            </button>
+            <button type="reset" class="action-btn">
+              <span>Esc</span>
+              <span>Close [Esc]</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Refer Dr Row -->
+    <div class="row" style="margin-top: 8px; padding: 0 2px;">
+      <label class="lbl-w" for="referDr">Reffer Dr :</label>
+      <input type="text" id="referDr" name="referDr" style="width: 340px;">
+
+      <label for="referAmount" style="margin-left: 20px;">Amount :</label>
+      <input type="text" id="referAmount" name="referAmount" style="width: 140px;">
+    </div>
+
+    <!-- Status / Footer Bar -->
+    <div class="footer-bar">
+      <div class="footer-left">
+        <span>User : Admin</span>
+        <span>Date :</span>
+        <span>Time :</span>
+      </div>
+      <div class="footer-right">
+        <div class="key-indicators">
+          <span>Num</span>
+          <span>Caps</span>
+          <span>Insert</span>
+          <span>Scroll</span>
+        </div>
+      </div>
+    </div>
+  </form>
+
+</body>
+</html>
